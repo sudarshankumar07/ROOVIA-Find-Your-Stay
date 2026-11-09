@@ -1,0 +1,30 @@
+<%- include("../includes/head.ejs") %>
+<body>
+    
+    
+    <h3>ALL LISTINGS</h3>
+    <form method="GET" action="/listings/new">
+        <button>Add New Listing</button>
+    </form>
+    <ul>
+        <% for(listing of allListings) { %>
+            <li>
+                <!-- <img src="<%= listing.image.url %>" alt="" width="100px" height="100px"> 
+                <br> -->
+                <h4>
+                    <a href="/listings/<%= listing._id %>"><%= listing.title %></a>
+                </h4>
+                <!-- <br>
+                <%= listing.description %>
+                <br>
+                $<%= listing.price %>
+                <br>
+                <%= listing.location %>
+                <br>
+                <%= listing.country %> -->
+            
+            </li>
+        <% } %>
+    </ul>
+</body>
+</html>

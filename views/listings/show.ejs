@@ -1,0 +1,13 @@
+<%- include("../includes/head.ejs") %>
+</head>
+<body>
+    <h3>Listing Details</h3>
+    <h4><%= data.title %></h4>
+    <img src="<%= data.image.url %>" alt="<%= data.image.filename %>" height="300px">
+    <br>
+    <p><%= data.description %></p>
+    <p>&#8377;<b><%= data.price.toLocaleString("en-IN") %></b></p>
+    <p><%= data.location %></p>
+    <p><%= data.country %></p>
+</body>
+</html>
