@@ -9,11 +9,17 @@ const Listing = require("./models/listing.js");
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
 
+const ejsMate = require("ejs-mate");
+
 app.set("view engine","ejs");
 app.set("views",path.join(__dirname,"views"))
+app.set(express.static(path.join(__dirname,"/public")))
 app.use(express.static("public"))
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+app.engine("ejs",ejsMate);
+const methodOverride = require("method-override");
+app.use(methodOverride("_method"));
 
 main().then((res)=>{
     console.log("connected with mongodb---------->")
@@ -25,7 +31,7 @@ async function main() {
     await mongoose.connect(MONGO_URL);
 }
 app.get("/",(req,res)=>{
-    res.send("I'm groot");
+    res.redirect("listings");
 })
 
 app.get("/listings",async (req,res) =>{
@@ -48,17 +54,36 @@ app.get("/listings/:id",async (req,res)=>{
         let {id} = req.params
         let data = await Listing.findById(id)
         res.render("listings/show.ejs",{data})
-        console.log(data)
     }catch(err){
         console.log(err)
     }
 })
+// post new to listings
 app.post("/listings",async(req,res)=>{
     const newListing = new Listing(req.body.listing)
     await newListing.save();
-    res.redirect(303,"/listings")
+    res.redirect(303,`listings/${newListing._id}`)
 })
 
+// edit to existing listing
+app.get("/listings/:id/edit",async(req,res)=>{
+    let {id} = req.params
+    let data = await Listing.findById(id)
+    res.render("listings/edit.ejs",{data})
+})
+//update route
+app.put("/listings/:id",async(req,res)=>{
+    let {id} = req.params;
+    await Listing.findByIdAndUpdate(id,{...req.body.listing})
+    res.redirect(`/listings/${id}`)
+})
+//DESTROY ROUTE ----> DANGER
+app.delete("/listings/:id",async(req,res)=>{
+    let {id} = req.params;
+    let deletedListing = await Listing.findByIdAndDelete(id);
+    console.log(deletedListing);
+    res.redirect('/listings');
+})
 app.listen(3000,()=>{
-    console.log("app is live on 3000")
+    console.log("app is live on 3000");
 })

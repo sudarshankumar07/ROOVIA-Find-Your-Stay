@@ -1,13 +1,86 @@
-<%- include("../includes/head.ejs") %>
-</head>
-<body>
-    <h3>Listing Details</h3>
-    <h4><%= data.title %></h4>
-    <img src="<%= data.image.url %>" alt="<%= data.image.filename %>" height="300px">
-    <br>
-    <p><%= data.description %></p>
-    <p>&#8377;<b><%= data.price.toLocaleString("en-IN") %></b></p>
-    <p><%= data.location %></p>
-    <p><%= data.country %></p>
-</body>
-</html>
+
+<% layout("/layouts/boilerplate.ejs") %>
+<% block("styles").append('<link rel="stylesheet" href="/css/show.css">') %>
+
+<div class="container show-page">
+
+    <!-- Heading -->
+    <div class="show-header">
+        <h2>Listing Details</h2>
+        <p>Discover the details of your selected stay.</p>
+    </div>
+
+    <!-- Listing Card -->
+    <div class="show-card">
+
+        <!-- Property Image -->
+        <div class="show-image-container">
+            <img
+                src="<%= data.image.url %>"
+                alt="<%= data.image.filename %>"
+                class="show-image"
+            >
+        </div>
+
+        <!-- Listing Information -->
+        <div class="show-content">
+
+            <h3 class="show-title"><%= data.title %></h3>
+
+            <p class="show-description">
+                <%= data.description %>
+            </p>
+
+            <hr>
+
+            <div class="show-meta">
+
+                <div class="meta-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <small>Location</small>
+                        <p><%= data.location %></p>
+                    </div>
+                </div>
+
+                <div class="meta-item">
+                    <i class="fa-solid fa-globe"></i>
+                    <div>
+                        <small>Country</small>
+                        <p><%= data.country %></p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="show-price">
+                <span>Price per night</span>
+                <h3>
+                    &#8377;<%= data.price.toLocaleString("en-IN") %>
+                </h3>
+            </div>
+
+            <!-- Actions -->
+            <div class="show-actions">
+
+                <a href="/listings/<%= data._id %>/edit"
+                   class="btn btn-primary">
+                    <i class="fa-solid fa-pen-to-square me-2"></i>
+                    Edit Listing
+                </a>
+
+                <form action="/listings/<%= data._id %>?_method=DELETE"
+                      method="POST">
+
+                    <button type="submit" class="btn btn-outline-danger">
+                        <i class="fa-solid fa-trash me-2"></i>
+                        Delete Listing
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>

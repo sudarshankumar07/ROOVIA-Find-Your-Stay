@@ -1,0 +1,92 @@
+
+<% layout("/layouts/boilerplate.ejs") %>
+
+<% block("styles").append('<link rel="stylesheet" href="/css/edit.css">') %>
+
+<div class="container py-5">
+
+    <div class="edit-form-container mx-auto">
+
+        <h2 class="edit-heading">Edit Your Listing</h2>
+        <p class="edit-subtitle">
+            Update your property details below.
+        </p>
+
+        <form action="/listings/<%= data._id %>?_method=PUT"
+              method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Listing Title</label>
+                <input
+                    class="form-control"
+                    name="listing[title]"
+                    type="text"
+                    value="<%= data.title %>"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea
+                    class="form-control"
+                    name="listing[description]"
+                    rows="5"
+                    required><%= data.description %></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Price per night (₹)</label>
+                <input
+                    class="form-control"
+                    name="listing[price]"
+                    type="number"
+                    value="<%= data.price %>"
+                    min="1"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Image URL</label>
+                <input
+                    class="form-control"
+                    name="listing[image][url]"
+                    type="url"
+                    value="<%= data.image.url %>"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Location</label>
+                <input
+                    class="form-control"
+                    name="listing[location]"
+                    type="text"
+                    value="<%= data.location %>"
+                    required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Country</label>
+                <input
+                    class="form-control"
+                    name="listing[country]"
+                    type="text"
+                    value="<%= data.country %>"
+                    required>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    Save Changes
+                </button>
+
+                <a href="/listings/<%= data._id %>"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+</div>

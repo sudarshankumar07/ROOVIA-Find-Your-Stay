@@ -1,0 +1,149 @@
+
+/* Main page */
+.show-page {
+    padding-top: 2.5rem;
+    padding-bottom: 4rem;
+}
+
+/* Header */
+.show-header {
+    margin-bottom: 1.5rem;
+}
+
+.show-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--espresso);
+}
+
+.show-header p {
+    color: var(--sage);
+}
+
+/* Main card */
+.show-card {
+    background: var(--white);
+    border: 1px solid var(--champagne);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 25px rgba(52, 40, 32, 0.06);
+}
+
+/* Image */
+.show-image-container {
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+    background: var(--champagne);
+}
+
+.show-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.show-image-container:hover .show-image {
+    transform: scale(1.03);
+}
+
+/* Content */
+.show-content {
+    padding: 2rem;
+}
+
+.show-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--espresso);
+}
+
+.show-description {
+    color: #6F6258;
+    line-height: 1.8;
+    margin-top: 1rem;
+    white-space: pre-line;
+}
+
+/* Location and country */
+.show-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+    margin: 1.5rem 0;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.meta-item i {
+    font-size: 1.3rem;
+    color: var(--terracotta);
+}
+
+.meta-item small {
+    color: var(--sage);
+}
+
+.meta-item p {
+    color: var(--espresso);
+    font-weight: 500;
+    margin: 0;
+}
+
+/* Price */
+.show-price {
+    background: var(--ivory);
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    margin: 1.5rem 0;
+}
+
+.show-price span {
+    color: var(--sage);
+    font-size: 0.9rem;
+}
+
+.show-price h3 {
+    color: var(--espresso);
+    font-weight: 700;
+    margin: 5px 0 0;
+}
+
+/* Action buttons */
+.show-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.show-actions form {
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .show-image-container {
+        height: 280px;
+    }
+
+    .show-content {
+        padding: 1.25rem;
+    }
+
+    .show-meta {
+        gap: 1.5rem;
+    }
+
+    .show-actions {
+        flex-direction: column;
+    }
+
+    .show-actions .btn {
+        width: 100%;
+    }
+}

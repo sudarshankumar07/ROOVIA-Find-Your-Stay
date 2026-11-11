@@ -1,0 +1,41 @@
+
+/* Theme variables */
+:root {
+    --ivory: #FAF7F2;
+    --champagne: #E8D8C3;
+    --terracotta: #B96F50;
+    --espresso: #342820;
+    --white: #FFFFFF;
+    --sage: #78816B;
+}
+
+/* Global */
+body {
+    background-color: var(--ivory);
+    color: var(--espresso);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Global headings */
+h1, h2, h3, h4, h5 {
+    color: var(--espresso);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--terracotta);
+    border-color: var(--terracotta);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: #99583E;
+    border-color: #99583E;
+}
+
+/* Common cards */
+.card {
+    background-color: var(--white);
+    border: 1px solid var(--champagne);
+    border-radius: 14px;
+}

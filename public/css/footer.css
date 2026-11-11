@@ -1,0 +1,23 @@
+
+.footer {
+    background-color: var(--espresso);
+    color: var(--ivory);
+}
+
+.footer h4,
+.footer h5 {
+    color: var(--ivory);
+}
+
+.footer p {
+    color: var(--champagne);
+}
+
+.footer a {
+    color: var(--champagne) !important;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: var(--terracotta) !important;
+}
