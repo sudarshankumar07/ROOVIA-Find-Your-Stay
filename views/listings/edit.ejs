@@ -13,7 +13,8 @@
         </p>
 
         <form action="/listings/<%= data._id %>?_method=PUT"
-              method="POST">
+              method="POST"
+              novalidate class="needs-validation">
 
             <div class="mb-3">
                 <label class="form-label">Listing Title</label>
@@ -23,6 +24,8 @@
                     type="text"
                     value="<%= data.title %>"
                     required>
+                <div class="valid-feedback">Title looks good!</div>
+                <div class="invalid-feedback">Use a good Title!</div>
             </div>
 
             <div class="mb-3">
@@ -31,7 +34,9 @@
                     class="form-control"
                     name="listing[description]"
                     rows="5"
-                    required><%= data.description %></textarea>
+                    required><%= data.description.trim() %></textarea>
+                <div class="valid-feedback">Description looks good!</div>
+                <div class="invalid-feedback">Use a good Description!</div>
             </div>
 
             <div class="mb-3">
@@ -43,6 +48,8 @@
                     value="<%= data.price %>"
                     min="1"
                     required>
+                <div class="valid-feedback">Price looks good!</div>
+                <div class="invalid-feedback">Add Valid Price!</div>
             </div>
 
             <div class="mb-3">
@@ -53,6 +60,8 @@
                     type="url"
                     value="<%= data.image.url %>"
                     required>
+                <div class="valid-feedback">Image looks good!</div>
+                <div class="invalid-feedback">Use a good Image!</div>
             </div>
 
             <div class="mb-3">
@@ -63,6 +72,8 @@
                     type="text"
                     value="<%= data.location %>"
                     required>
+                <div class="valid-feedback">looks good!</div>
+                <div class="invalid-feedback">Use a valid location!</div>
             </div>
 
             <div class="mb-4">
@@ -73,6 +84,8 @@
                     type="text"
                     value="<%= data.country %>"
                     required>
+                <div class="valid-feedback">looks good!</div>
+                <div class="invalid-feedback">Use a valid Country!</div>
             </div>
 
             <div class="d-flex gap-2">

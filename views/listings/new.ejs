@@ -12,7 +12,7 @@
             Share your property and let people discover their next stay.
         </p>
 
-        <form action="/listings" method="POST">
+        <form action="/listings" method="POST" novalidate class="needs-validation">
 
             <div class="mb-3">
                 <label class="form-label">Listing Title</label>
@@ -22,6 +22,8 @@
                     type="text"
                     placeholder="Enter property title"
                     required>
+                <div class="valid-feedback">Title looks good!</div>
+                <div class="invalid-feedback">Use a good Title!</div>
             </div>
 
             <div class="mb-3">
@@ -32,6 +34,8 @@
                     rows="5"
                     placeholder="Describe your property..."
                     required></textarea>
+                <div class="valid-feedback">Description looks good!</div>
+                <div class="invalid-feedback">Use a good Description!</div>
             </div>
 
             <div class="mb-3">
@@ -43,6 +47,8 @@
                     placeholder="Enter price"
                     min="1"
                     required>
+                <div class="valid-feedback">Price looks good!</div>
+                <div class="invalid-feedback">Add Valid Price!</div>
             </div>
 
             <div class="mb-3">
@@ -52,7 +58,9 @@
                     name="listing[image][url]"
                     type="url"
                     placeholder="https://example.com/image.jpg"
-                    required>
+                    >
+                <div class="valid-feedback">Image looks good!</div>
+                <div class="invalid-feedback">Use a good Image!</div>
             </div>
 
             <div class="mb-3">
@@ -62,7 +70,9 @@
                     name="listing[image][filename]"
                     type="text"
                     placeholder="Enter image filename"
-                    required>
+                    >
+                <div class="valid-feedback">looks good!</div>
+                <div class="invalid-feedback">Use a good filename!</div>
             </div>
 
             <div class="mb-3">
@@ -73,6 +83,8 @@
                     type="text"
                     placeholder="Enter city or location"
                     required>
+                <div class="valid-feedback">looks good!</div>
+                <div class="invalid-feedback">Use a valid location!</div>
             </div>
 
             <div class="mb-4">
@@ -83,6 +95,8 @@
                     type="text"
                     placeholder="Enter country"
                     required>
+                <div class="valid-feedback">looks good!</div>
+                <div class="invalid-feedback">Use a valid country!</div>
             </div>
 
             <div class="d-flex gap-2">

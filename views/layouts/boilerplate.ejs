@@ -17,13 +17,14 @@
 <%- block("styles") %>
 <title>ROOVIA | Find Your Stay</title>
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <%- include("../includes/navbar.ejs") %>
-    <div class="container">
+    <div class="container  flex-grow-1">
         <br>
         <%- body %>
     </div>
     <%- include("../includes/footer.ejs") %>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/script.js"></script>
 </body>
 </html>
